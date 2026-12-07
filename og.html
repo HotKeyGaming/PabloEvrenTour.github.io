@@ -68,6 +68,8 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 .filt2 .yrs button,.filt2 .sort{font-size:11px;line-height:16px;color:#aaa;letter-spacing:.06em;padding:1px 0}
 .filt2 .yrs button.on{color:#000;text-decoration:underline;text-underline-offset:3px}
 .filt2 .sort{margin-left:auto;color:#555}
+.nx{display:none;padding:12px 16px 0;font-size:11px;line-height:17px;letter-spacing:.05em}
+.nx span{color:#888}
 .more{display:inline-block;margin-top:7px;font-size:11px;line-height:16px;color:#000;letter-spacing:.14em;background:none;border:0;border-bottom:1px solid #000;padding:0 0 1px;font-family:inherit;cursor:pointer;text-transform:uppercase}
 .act{display:flex;align-items:center;gap:2px;flex:0 0 auto}
 .chev{width:40px;height:35px;font-size:20px;line-height:35px;color:#000;text-align:center;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
@@ -178,6 +180,7 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
       </div>
       <button class="sort" id="sortbtn" onclick="ogSort()">NEWEST &#8595;</button>
     </div>
+    <div class="nx" id="nx"></div>
     <div class="list" id="showlist" style="padding-top:6px"></div>
   </div>
 
@@ -266,6 +269,7 @@ function initGlobe() {
     { city:'Geneva',               country:'Switzerland',    lat:46.2044, lng: 6.1432, status:'completed' },
     { city:'Madrid (Jul)',          country:'Spain',          lat:40.4168, lng:-3.7038, status:'completed' },
     { city:'London (Dec)', country:'United Kingdom', lat:51.5549, lng:-0.1084, status:'upcoming' },
+    { city:'Barcelona (Jan)', country:'Spain', lat:41.3647, lng:2.1556, status:'upcoming' },
     { city:'Lisbon', country:'Portugal', lat:38.7527, lng:-9.1847, status:'upcoming' },
     { city:'Incheon', country:'South Korea', lat:37.4349, lng:126.6930, status:'upcoming' },
     { city:'Hong Kong',           country:'Hong Kong',      lat:22.3080, lng:113.9185, status:'upcoming' },
@@ -451,6 +455,7 @@ const RSHOWS=[
   {city:'Madrid (Oct)',lat:40.430,lng:-3.678,date:'Oct 10, 2026',year:2026,note:null},
   {city:'Milan (Oct)',lat:45.406,lng:9.093,date:'Oct 11, 2026',year:2026,note:null},
   {city:'London (Dec)',lat:51.555,lng:-0.108,date:'Dec 19, 2026',year:2026,note:null},
+  {city:'Barcelona (Jan)',lat:41.365,lng:2.156,date:'Jan 16, 2027',year:2027,note:null},
   {city:'Lisbon',lat:38.753,lng:-9.185,date:'Jun 18, 2027',year:2027,note:'⭐ Special Guest'},
   {city:'Incheon',lat:37.435,lng:126.693,date:'Aug 5, 2027',year:2027,note:null},
   {city:'Hong Kong',lat:22.308,lng:113.918,date:'Dec 19, 2027',year:2027,note:'🏛️ Government Sponsored'},
@@ -555,6 +560,17 @@ var OG_SHOWS = [
   "flag": "🇬🇧",
   "doors": "21:00",
   "img": "https://www.mfsgroup.com/wp-content/uploads/2019/03/Screenshot-2024-05-27-at-14.32.24.png"
+ },
+ {
+  "city": "BARCELONA",
+  "venue": "ESTADI OLÍMPIC LLUÍS COMPANYS",
+  "date": "16 JANUARY 2027",
+  "iso": "2027-01-16T23:59:59",
+  "who": "PABLO ONLY",
+  "title": "BARCELONA, SPAIN",
+  "flag": "🇪🇸",
+  "doors": "21:00",
+  "img": "https://upload.wikimedia.org/wikipedia/commons/3/3c/BCN-EstadiOlimpic-4860.jpg"
  },
  {
   "city": "LISBON",
@@ -1178,7 +1194,24 @@ function ogToggle(ev,el){
   bt.setAttribute('aria-expanded',open?'true':'false'); ch.setAttribute('aria-expanded',open?'true':'false');
   if(open){pn.classList.add('open');bt.classList.add('open');ch.classList.add('open');bt.textContent='LESS INFO \u2212';}
 }
+function ogNext(){
+  var el=document.getElementById('nx'); if(!el) return;
+  if(_view!=='up'){el.style.display='none';return;}
+  var now=new Date(), t=new Date(now.getFullYear(),now.getMonth(),now.getDate()), nxt=null, i, p, days;
+  for(i=0;i<OG_SHOWS.length;i++){
+    p=(OG_SHOWS[i].iso||'').slice(0,10).split('-'); if(p.length<3) continue;
+    days=Math.round((Date.UTC(+p[0],+p[1]-1,+p[2])-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
+    if(days>=0){nxt=OG_SHOWS[i];break;}
+  }
+  if(!nxt){el.style.display='none';return;}
+  var dm=nxt.date.split(' '), when=dm[0]+' '+dm[1].slice(0,3)+' '+dm[2];
+  var tail=days===0?'TONIGHT':days+(days===1?' DAY TO GO':' DAYS TO GO');
+  el.innerHTML='<span>NEXT SHOW</span> '+nxt.city+' \u00b7 '+when+' \u00b7 '+tail;
+  el.style.display='block';
+}
+setInterval(ogNext,60000);
 function ogRender(){
+  ogNext();
   var el=document.getElementById('showlist'), now=new Date(), html='', n=0, list;
   if(_view==='up'){
     OG_SHOWS.forEach(function(s){
