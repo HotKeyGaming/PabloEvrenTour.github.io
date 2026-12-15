@@ -276,7 +276,7 @@ function initGlobe() {
     { city:'Hong Kong',           country:'Hong Kong',      lat:22.3080, lng:113.9185, status:'upcoming' },
     { city:'Guangzhou',            country:'China',          lat:23.1291, lng:113.2644, status:'upcoming' },
     { city:'Shenzhen',             country:'China',          lat:22.5431, lng:114.0579, status:'upcoming' },
-    { city:'Jiangmen',             country:'China',          lat:22.5789, lng:113.0820, status:'upcoming' },
+    { city:'Almaty', country:'Kazakhstan', lat:43.2389, lng:76.8897, status:'upcoming' },
     { city:'Cologne', country:'Germany', lat:50.9385, lng:6.9982, status:'completed' },
     { city:'Amsterdam', country:'Netherlands', lat:52.3142, lng:4.9375, status:'completed' },
     { city:'Rotterdam', country:'Netherlands', lat:51.8939, lng:4.5231, status:'completed' },
@@ -462,10 +462,10 @@ const RSHOWS=[
   {city:'Incheon',lat:37.435,lng:126.693,date:'Aug 5, 2027',year:2027,note:null},
   {city:'Hong Kong',lat:22.308,lng:113.918,date:'Dec 19, 2027',year:2027,note:'🏛️ Government Sponsored'},
   {city:'Guangzhou',lat:23.129,lng:113.264,date:'Dec 21, 2027',year:2027,note:null},
-  {city:'Shenzhen',lat:22.543,lng:114.058,date:'Dec 23, 2027',year:2027,note:null},
-  {city:'Jiangmen',lat:22.579,lng:113.082,date:'Dec 27, 2027',year:2027,note:'Final show of 2027'}
+  {city:'Shenzhen',lat:22.543,lng:114.058,date:'Dec 23, 2027',year:2027,note:'Final show of 2027'},
+  {city:'Almaty',lat:43.239,lng:76.890,date:'Dec 28, 2028',year:2028,note:'First show of 2028'}
 ];
-const RYC={2024:{hex:'#a06e3b',r:160,g:110,b:59},2025:{hex:'#5fa569',r:95,g:165,b:105},2026:{hex:'#cdb175',r:205,g:177,b:117},2027:{hex:'#7eb5ff',r:126,g:181,b:255}};
+const RYC={2024:{hex:'#a06e3b',r:160,g:110,b:59},2025:{hex:'#5fa569',r:95,g:165,b:105},2026:{hex:'#cdb175',r:205,g:177,b:117},2027:{hex:'#7eb5ff',r:126,g:181,b:255},2028:{hex:'#ff9d7e',r:255,g:157,b:126}};
 const rcv=document.getElementById('route-canvas');
 const rctx=rcv.getContext('2d');
 let rcw,rch,rdpr,rmapCanvas,rmapCtx,rmapImg;
@@ -494,8 +494,8 @@ var rPlayBtn=document.getElementById('r-play-btn');
 function rUpdatePlayBtn(){var on=rPlaying;rPlayBtn.textContent=on?'⏸':'▶';rPlayBtn.style.color=on?'#cdb175':'rgba(255,255,255,.75)';rPlayBtn.style.border='1px solid '+(on?'rgba(205,177,117,.5)':'rgba(255,255,255,.2)');rPlayBtn.style.background=on?'rgba(205,177,117,.1)':'transparent';}
 rPlayBtn.addEventListener('click',function(){if(rPlaying){rPlaying=false;rUpdatePlayBtn();}else if(RA.phase==='idle'||RA.phase==='done'){document.getElementById('route-endcard').style.display='none';rResetAnim();rStartPlay();}else{rPlaying=true;rUpdatePlayBtn();}});
 var rYrRow=document.getElementById('r-yr-row');
-['ALL','2024','2025','2026','2027'].forEach(function(y){var b=document.createElement('button');b.className='rbtn ryr-btn';b.textContent=y;b.addEventListener('click',function(){rFilter=y;rPlaying=false;rHideCard();document.getElementById('route-endcard').style.display='none';rResetAnim();rUpdatePlayBtn();rRefreshYr();});rYrRow.appendChild(b);});
-function rRefreshYr(){rYrRow.querySelectorAll('.ryr-btn').forEach(function(b,i){var y=['ALL','2024','2025','2026'][i],on=rFilter===y;b.style.background=on?'rgba(205,177,117,.15)':'transparent';b.style.border='1px solid '+(on?'rgba(205,177,117,.4)':'rgba(255,255,255,.08)');b.style.color=on?'#cdb175':'rgba(255,255,255,.3)';});}
+['ALL','2024','2025','2026','2027','2028'].forEach(function(y){var b=document.createElement('button');b.className='rbtn ryr-btn';b.textContent=y;b.addEventListener('click',function(){rFilter=y;rPlaying=false;rHideCard();document.getElementById('route-endcard').style.display='none';rResetAnim();rUpdatePlayBtn();rRefreshYr();});rYrRow.appendChild(b);});
+function rRefreshYr(){rYrRow.querySelectorAll('.ryr-btn').forEach(function(b,i){var y=['ALL','2024','2025','2026','2027','2028'][i],on=rFilter===y;b.style.background=on?'rgba(205,177,117,.15)':'transparent';b.style.border='1px solid '+(on?'rgba(205,177,117,.4)':'rgba(255,255,255,.08)');b.style.color=on?'#cdb175':'rgba(255,255,255,.3)';});}
 rRefreshYr();
 var rSpRow=document.getElementById('r-sp-row');
 [.5,1,2,4].forEach(function(s){var b=document.createElement('button');b.className='rbtn rsp-btn';b.textContent=s===.5?'½×':s+'×';b.addEventListener('click',function(){rSpeed=s;rRefreshSp();});rSpRow.appendChild(b);});
@@ -642,15 +642,15 @@ var OG_SHOWS = [
   "img": "https://upload.wikimedia.org/wikipedia/commons/5/50/ShenzhenBaySports_Center202012east.jpg"
  },
  {
-  "city": "JIANGMEN",
-  "venue": "JIANGMEN SPORTS CENTER",
-  "date": "27 DECEMBER 2027",
-  "iso": "2027-12-27T23:59:59",
+  "city": "ALMATY",
+  "venue": "ALMATY CENTRAL STADIUM",
+  "date": "28 DECEMBER 2028",
+  "iso": "2028-12-28T23:59:59",
   "who": "EVREN ONLY",
-  "title": "JIANGMEN, CHINA",
-  "flag": "🇨🇳",
+  "title": "ALMATY, KAZAKHSTAN",
+  "flag": "🇰🇿",
   "doors": "21:00",
-  "img": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Jiangyin_Sports_Centre_2024-07-17.jpg"
+  "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkA6g6hUCXIYEsFU0FHFl8KSGPMtr3AcH0qQgi0jiWVXCgPEW_wr_j1Os-&s=10"
  }
 ];
 var OG_PAST = [
