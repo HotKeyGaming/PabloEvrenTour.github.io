@@ -78,7 +78,25 @@ button{font:inherit;color:inherit;text-transform:inherit;letter-spacing:inherit;
 .pn{display:none;padding:6px 0 22px}
 .pn.open{display:block}
 .pn-t{font-size:18px;line-height:26px;margin-bottom:10px}
-.pn-img{display:block;width:100%;aspect-ratio:879/545;object-fit:cover;background:#f1f1f1;margin-bottom:6px}
+.pn-t{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.fl{height:15px;width:auto;border:1px solid #ddd;display:inline-block;vertical-align:middle}
+.pn-tabs{display:flex;gap:18px;margin:0 0 7px;font-size:11px;letter-spacing:.14em}
+.pn-tabs button{font:inherit;letter-spacing:inherit;color:#aaa;background:none;border:0;border-bottom:1px solid transparent;padding:2px 0 3px;cursor:pointer;text-transform:uppercase}
+.pn-tabs button.on{color:#000;border-bottom-color:#000}
+.pn-media{position:relative;width:100%;aspect-ratio:879/545;background:#f1f1f1;overflow:hidden;margin-bottom:6px}
+.pn-media .pn-img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
+.pn-map{display:none;position:absolute;inset:0;background:#0d0d0c}
+.pn-media.m .pn-map{display:block}.pn-media.m .pn-img{display:none}
+.pn-mw{position:absolute;left:0;top:50%;width:100%;aspect-ratio:2/1;transform:translateY(-50%);background:url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Blue_Marble_2002.png/1280px-Blue_Marble_2002.png') center/100% 100% no-repeat;filter:grayscale(1) contrast(1.15) brightness(1.15)}
+.pn-pl{position:absolute;inset:0}
+.pn-pin{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:3px solid #000;box-shadow:0 0 0 1px #fff}
+.pn-lab{position:absolute;transform:translate(11px,-50%);background:#fff;color:#000;border:1px solid #000;font-size:10px;line-height:14px;letter-spacing:.06em;padding:3px 6px;white-space:nowrap;display:flex;gap:5px;align-items:center}
+.pn-lab.l{transform:translate(calc(-100% - 11px),-50%)}
+.pn-lab .fl{height:10px;border:0}
+.pn-ic{position:absolute;right:8px;bottom:8px;display:flex;gap:4px;z-index:3}
+.pn-ic button{width:32px;height:32px;padding:0;background:#fff;color:#000;border:1px solid #000;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pn-ic button.on{background:#000;color:#fff}
+.pn-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
 .pn-v{font-size:13px;line-height:20px;margin-bottom:10px}
 .pn-r{display:flex;gap:10px;font-size:13px;line-height:22px}
 .pn-r span{flex:0 0 104px;color:#888}
@@ -549,6 +567,9 @@ var OG_SHOWS = [
   "who": "PABLO ONLY",
   "title": "BASEL, SWITZERLAND",
   "flag": "🇨🇭",
+  "cc": "ch",
+  "lat": 47.5596,
+  "lng": 7.5886,
   "doors": "21:00",
   "img": "https://cdn.unitycms.io/images/EWRt-ReaKtyBPbXd_6eaQ6.jpg"
  },
@@ -560,6 +581,9 @@ var OG_SHOWS = [
   "who": "PABLO ONLY",
   "title": "LONDON, UNITED KINGDOM",
   "flag": "🇬🇧",
+  "cc": "gb",
+  "lat": 51.6043,
+  "lng": -0.0662,
   "doors": "21:00",
   "img": "https://www.mfsgroup.com/wp-content/uploads/2019/03/Screenshot-2024-05-27-at-14.32.24.png"
  },
@@ -571,6 +595,9 @@ var OG_SHOWS = [
   "who": "PABLO ONLY",
   "title": "BARCELONA, SPAIN",
   "flag": "🇪🇸",
+  "cc": "es",
+  "lat": 41.3647,
+  "lng": 2.1556,
   "doors": "21:00",
   "img": "https://upload.wikimedia.org/wikipedia/commons/3/3c/BCN-EstadiOlimpic-4860.jpg"
  },
@@ -582,6 +609,9 @@ var OG_SHOWS = [
   "who": "PABLO ONLY · + SPECIAL GUEST",
   "title": "LISBON, PORTUGAL",
   "flag": "🇵🇹",
+  "cc": "pt",
+  "lat": 38.7527,
+  "lng": -9.1847,
   "doors": "21:00",
   "img": "https://upload.wikimedia.org/wikipedia/commons/1/18/Estadio_da_Luz_2012.jpg"
  },
@@ -593,6 +623,9 @@ var OG_SHOWS = [
   "who": "PABLO ONLY · + SPECIAL GUEST",
   "title": "MANCHESTER, UNITED KINGDOM",
   "flag": "🇬🇧",
+  "cc": "gb",
+  "lat": 53.4831,
+  "lng": -2.2004,
   "doors": "21:00",
   "img": "https://upload.wikimedia.org/wikipedia/commons/2/27/City_of_Manchester_Stadium_2023_cropped.jpg",
   "guest": "BRUNO MARS"
@@ -605,6 +638,9 @@ var OG_SHOWS = [
   "who": "PABLO ONLY",
   "title": "INCHEON, SOUTH KOREA",
   "flag": "🇰🇷",
+  "cc": "kr",
+  "lat": 37.4349,
+  "lng": 126.6931,
   "doors": "21:00",
   "img": "https://images.trvl-media.com/place/6080027/cecf2205-a19e-42f4-b244-5e03fcf8b79f.jpg"
  },
@@ -616,6 +652,9 @@ var OG_SHOWS = [
   "who": "EVREN ONLY",
   "title": "HONG KONG SAR",
   "flag": "🇭🇰",
+  "cc": "hk",
+  "lat": 22.3158,
+  "lng": 113.942,
   "doors": "21:00",
   "img": "https://www.asiaworld-expo.com/AsiaWorldExpoLocal/media/AWE/assets/images/whats-on/Combining%20Heart%20and%20Science/RAD00920-(1)_modified.jpg?ext=.jpg"
  },
@@ -627,6 +666,9 @@ var OG_SHOWS = [
   "who": "EVREN ONLY",
   "title": "GUANGZHOU, CHINA",
   "flag": "🇨🇳",
+  "cc": "cn",
+  "lat": 23.1389,
+  "lng": 113.32,
   "doors": "21:00",
   "img": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Aerial_View%2C_Tianhe_Stadium_20250823-B.jpg"
  },
@@ -638,6 +680,9 @@ var OG_SHOWS = [
   "who": "EVREN ONLY",
   "title": "SHENZHEN, CHINA",
   "flag": "🇨🇳",
+  "cc": "cn",
+  "lat": 22.5167,
+  "lng": 113.9456,
   "doors": "21:00",
   "img": "https://upload.wikimedia.org/wikipedia/commons/5/50/ShenzhenBaySports_Center202012east.jpg"
  },
@@ -649,6 +694,9 @@ var OG_SHOWS = [
   "who": "EVREN ONLY",
   "title": "ALMATY, KAZAKHSTAN",
   "flag": "🇰🇿",
+  "cc": "kz",
+  "lat": 43.2389,
+  "lng": 76.8897,
   "doors": "21:00",
   "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkA6g6hUCXIYEsFU0FHFl8KSGPMtr3AcH0qQgi0jiWVXCgPEW_wr_j1Os-&s=10"
  }
@@ -1183,6 +1231,26 @@ function row(s,btn,more){
   return '<div class="show"'+(more?' onclick="ogToggle(event,this)"':'')+'><div class="info"><div class="city">'+s.city+'</div><div class="venue">'+s.venue+'</div><div class="date">'+s.date+'</div><div class="who">'+(s.who||'')+'</div>'+(more?'<button class="more" type="button" aria-expanded="false">MORE INFO +</button>':'')+'</div>'+btn+'</div>';
 }
 var DAYN=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
+function ogFlag(s){
+  return s.cc?'<img class="fl" src="https://flagcdn.com/w40/'+s.cc+'.png" alt="'+(s.flag||'')+'" loading="lazy">':(s.flag||'');
+}
+var IC_PH='<svg viewBox="0 0 16 16"><rect x="1.5" y="3.5" width="13" height="9.5"/><circle cx="8" cy="8.2" r="2.4"/><path d="M5.5 3.5L6.5 1.8h3l1 1.7"/></svg>';
+var IC_PIN='<svg viewBox="0 0 16 16"><path d="M8 14.8C5.2 11.6 3.6 9.3 3.6 6.8a4.4 4.4 0 0 1 8.8 0c0 2.5-1.6 4.8-4.4 8z"/><circle cx="8" cy="6.8" r="1.6"/></svg>';
+function ogMedia(s){
+  var hasMap=typeof s.lat==='number'&&typeof s.lng==='number', x, y, left, map='';
+  if(!hasMap) return s.img?'<img class="pn-img" style="position:static;aspect-ratio:879/545;height:auto;margin-bottom:6px" src="'+s.img+'" alt="" loading="lazy">':'';
+  x=((s.lng+180)/360*100).toFixed(2); y=((90-s.lat)/180*100).toFixed(2); left=(+x>62);
+  map='<div class="pn-map"><div class="pn-mw"><div class="pn-pl"><div class="pn-pin" style="left:'+x+'%;top:'+y+'%"></div><div class="pn-lab'+(left?' l':'')+'" style="left:'+x+'%;top:'+y+'%"><span>'+s.city+'</span>'+ogFlag(s)+'</div></div></div></div>';
+  if(!s.img) return '<div class="pn-media m">'+map+'</div>';
+  return '<div class="pn-tabs"><button type="button" class="on" data-m="p" onclick="ogMode(this,0)">PHOTO</button><button type="button" data-m="m" onclick="ogMode(this,1)">MAP</button></div>'
+    +'<div class="pn-media"><img class="pn-img" src="'+s.img+'" alt="" loading="lazy">'+map
+    +'<div class="pn-ic"><button type="button" class="on" data-m="p" aria-label="Photo" title="Photo" onclick="ogMode(this,0)">'+IC_PH+'</button><button type="button" data-m="m" aria-label="Map" title="Map" onclick="ogMode(this,1)">'+IC_PIN+'</button></div></div>';
+}
+function ogMode(btn,m){
+  var pn=btn.closest('.pn'); if(!pn) return;
+  pn.querySelector('.pn-media').classList.toggle('m',!!m);
+  Array.prototype.forEach.call(pn.querySelectorAll('.pn-tabs button,.pn-ic button'),function(b){b.classList.toggle('on',(b.getAttribute('data-m')==='m')===!!m);});
+}
 function ogPanel(s){
   var dateLine=s.date, big='COMING 2027', small='', ymd=(s.iso||'').slice(0,10).split('-');
   if(ymd.length===3){
@@ -1191,8 +1259,8 @@ function ogPanel(s){
     dateLine=DAYN[new Date(Date.UTC(y,mo-1,d)).getUTCDay()]+', '+s.date;
     if(days<=0){big='TONIGHT';small='';} else {big=String(days);small=days===1?'DAY TO GO':'DAYS TO GO';}
   }
-  return '<div class="pn"><div class="pn-t">'+s.title+' '+s.flag+'</div>'
-    +(s.img?'<img class="pn-img" src="'+s.img+'" alt="" loading="lazy">':'')
+  return '<div class="pn"><div class="pn-t"><span>'+s.title+'</span>'+ogFlag(s)+'</div>'
+    +ogMedia(s)
     +'<div class="pn-v">'+s.venue+'</div>'
     +'<div class="pn-r"><span>DOORS</span><div>'+s.doors+'</div></div>'
     +'<div class="pn-r"><span>PERFORMING</span><div>'+(s.who||'').replace(' \u00b7 ',' ')+(s.guest?': '+s.guest:'')+'</div></div>'
