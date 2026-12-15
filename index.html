@@ -559,7 +559,7 @@ document.addEventListener('mouseout',function(e){if(e.target.closest('a,button,.
   <div class="ss ss-big" role="group" aria-label="Choose website version"><a class="on" href="index.html" onclick="closeMob()"><span>New</span><span>Website</span></a><a href="og.html"><span>OG</span><span>Website</span></a><i class="sp" style="--x:-7px;--y:-9px;--d:0s">✦</i><i class="sp" style="--x:34%;--y:-11px;--d:0.5s">✧</i><i class="sp" style="--x:72%;--y:-10px;--d:1.1s">✦</i><i class="sp" style="--x:101%;--y:8px;--d:0.3s">✧</i><i class="sp" style="--x:88%;--y:102%;--d:0.9s">✦</i><i class="sp" style="--x:42%;--y:106%;--d:1.4s">✧</i><i class="sp" style="--x:8%;--y:104%;--d:0.7s">✦</i><i class="sp" style="--x:-9px;--y:50%;--d:1.7s">✧</i></div>
   <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
     <span style="font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.3);color:#3ddc84;padding:4px 10px;border-radius:20px;">● Live Tour</span>
-    <span style="font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(205,177,117,.1);border:1px solid rgba(205,177,117,.25);color:var(--accent);padding:4px 10px;border-radius:20px;">69 Shows · 26 Countries</span>
+    <span style="font-family:'Space Mono',monospace;font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;background:rgba(205,177,117,.1);border:1px solid rgba(205,177,117,.25);color:var(--accent);padding:4px 10px;border-radius:20px;">69 Shows · 27 Countries</span>
   </div>
   <div class="dsec">🗓 Tour</div>
   <a href="#countdown" class="dl hot" onclick="closeMob()">⏱ Next Show</a>
@@ -647,7 +647,7 @@ var searchData = [
   {cat:'Concert',title:'Hong Kong',sub:'AsiaWorld-Expo · 19 Dec 2027 · Evren Only · 🏛️ Gov Sponsored',href:'#dates',img:'https://www.asiaworld-expo.com/AsiaWorldExpoLocal/media/AWE/assets/images/whats-on/Combining%20Heart%20and%20Science/RAD00920-(1)_modified.jpg?ext=.jpg'},
   {cat:'Concert',title:'Guangzhou, China',sub:'Tianhe Stadium · 21 Dec 2027 · Evren Only',href:'#dates',img:'https://upload.wikimedia.org/wikipedia/commons/6/6c/Aerial_View%2C_Tianhe_Stadium_20250823-B.jpg'},
   {cat:'Concert',title:'Shenzhen, China',sub:'Shenzhen Stadium · 23 Dec 2027 · Evren Only',href:'#dates',img:'https://upload.wikimedia.org/wikipedia/commons/8/8e/Shenzhen_Sports_Center_Stadium_from_Inside.jpg'},
-  {cat:'Concert',title:'Jiangmen, China',sub:'Jiangmen Sports Center · 27 Dec 2027 · Evren Only',href:'#dates',img:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Jiangyin_Sports_Centre_2024-07-17.jpg/1280px-Jiangyin_Sports_Centre_2024-07-17.jpg'},
+  {cat:'Concert',title:'Almaty, Kazakhstan',sub:'Almaty Central Stadium · 28 Dec 2028 · Evren Only',href:'#dates',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkA6g6hUCXIYEsFU0FHFl8KSGPMtr3AcH0qQgi0jiWVXCgPEW_wr_j1Os-&s=10'},
   {cat:'Concert',title:'Valencia, Spain',sub:'Camp de Mestalla · 9 Oct 2026 · Pablo Only · 🔥 New Date',href:'#dates',img:'https://upload.wikimedia.org/wikipedia/commons/d/d6/Mestalla_antes_del_partido_Valencia-Barcelona_LaLiga_2023-2024.jpg'},
   {cat:'Concert',title:'Madrid, Spain (Oct 10)',sub:'Movistar Arena · 10 Oct 2026 · Pablo Only',href:'#dates',img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2yN01A9eFvfR0123JTm-lun1bWXgA_sskcvCG-4HUAeqOX5wvDRQVthY&s=10'},
     // Songs
@@ -942,7 +942,7 @@ var shows = [
   { city:"Hong Kong, Hong Kong SAR", venue:"AsiaWorld-Expo · Evren Only", date:new Date("2027-12-19T21:00:00"), img:"https://www.asiaworld-expo.com/AsiaWorldExpoLocal/media/AWE/assets/images/whats-on/Combining%20Heart%20and%20Science/RAD00920-(1)_modified.jpg?ext=.jpg" },
   { city:"Guangzhou, China", venue:"Tianhe Stadium · Evren Only", date:new Date("2027-12-21T21:00:00"), img:"https://upload.wikimedia.org/wikipedia/commons/6/6c/Aerial_View%2C_Tianhe_Stadium_20250823-B.jpg" },
   { city:"Shenzhen, China", venue:"Shenzhen Stadium · Evren Only", date:new Date("2027-12-23T21:00:00"), img:"https://upload.wikimedia.org/wikipedia/commons/8/8e/Shenzhen_Sports_Center_Stadium_from_Inside.jpg" },
-  { city:"Jiangmen, China", venue:"Jiangmen Sports Center · Evren Only", date:new Date("2027-12-27T21:00:00"), img:"https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Jiangyin_Sports_Centre_2024-07-17.jpg/1280px-Jiangyin_Sports_Centre_2024-07-17.jpg" },
+  { city:"Almaty, Kazakhstan", venue:"Almaty Central Stadium · Evren Only", date:new Date("2028-12-28T21:00:00"), img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkA6g6hUCXIYEsFU0FHFl8KSGPMtr3AcH0qQgi0jiWVXCgPEW_wr_j1Os-&s=10" },
 ];
 
 function getNextShow(){ var now=new Date(); for(var i=0;i<shows.length;i++){ if(shows[i].date>now) return shows[i]; } return null; }
@@ -1267,16 +1267,16 @@ setInterval(updateStockholm, 1000);
     </div>
   </div>
 
-  <!-- Jiangmen China Dec 27 2027 -->
+  <!-- Almaty Kazakhstan Dec 28 2028 -->
   <div class="dr upcoming">
-    <div class="dr-bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Jiangyin_Sports_Centre_2024-07-17.jpg/1280px-Jiangyin_Sports_Centre_2024-07-17.jpg');"></div>
+    <div class="dr-bg" style="background-image:url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkA6g6hUCXIYEsFU0FHFl8KSGPMtr3AcH0qQgi0jiWVXCgPEW_wr_j1Os-&s=10');"></div>
     <div class="dr-overlay"></div>
     <div class="dr-inner">
       <div class="dr-dot"></div>
-      <div class="dr-date"><div class="dr-month">Dec 2027</div><div class="dr-day">27</div></div>
+      <div class="dr-date"><div class="dr-month">Dec 2028</div><div class="dr-day">28</div></div>
       <div class="dr-info">
-        <h3><span class="flag">🇨🇳</span> Jiangmen, China <span style="display:inline-block;background:rgba(100,200,255,.15);border:1px solid rgba(100,200,255,.5);color:#64c8ff;font-size:.52rem;letter-spacing:.14em;padding:3px 9px;font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase;vertical-align:middle;margin-left:8px;">🌏 Final Show of 2027</span></h3>
-        <p>Jiangmen Sports Center · Doors 21:00 · 27 Dec 2027</p>
+        <h3><span class="flag">🇰🇿</span> Almaty, Kazakhstan</h3>
+        <p>Almaty Central Stadium · Doors 21:00 · 28 Dec 2028</p>
         <p class="dr-note">★ Evren Only Performance</p>
       </div>
       <div class="dr-action" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;">
@@ -1285,6 +1285,7 @@ setInterval(updateStockholm, 1000);
       </div>
     </div>
   </div>
+
 </div><!-- end timeline-wrap upcoming -->
 
 <div style="height:48px;background:var(--dark);"></div>
@@ -2005,7 +2006,7 @@ function initGlobe() {
     { city:'Hong Kong',           country:'Hong Kong',      lat:22.3080, lng:113.9185, status:'upcoming' },
     { city:'Guangzhou',            country:'China',          lat:23.1291, lng:113.2644, status:'upcoming' },
     { city:'Shenzhen',             country:'China',          lat:22.5431, lng:114.0579, status:'upcoming' },
-    { city:'Jiangmen',             country:'China',          lat:22.5789, lng:113.0820, status:'upcoming' },
+    { city:'Almaty', country:'Kazakhstan', lat:43.2389, lng:76.8897, status:'upcoming' },
     { city:'Cologne', country:'Germany', lat:50.9385, lng:6.9982, status:'completed' },
     { city:'Amsterdam', country:'Netherlands', lat:52.3142, lng:4.9375, status:'completed' },
     { city:'Rotterdam', country:'Netherlands', lat:51.8939, lng:4.5231, status:'completed' },
@@ -2191,10 +2192,10 @@ const RSHOWS=[
   {city:'Incheon',lat:37.435,lng:126.693,date:'Aug 5, 2027',year:2027,note:null},
   {city:'Hong Kong',lat:22.308,lng:113.918,date:'Dec 19, 2027',year:2027,note:'🏛️ Government Sponsored'},
   {city:'Guangzhou',lat:23.129,lng:113.264,date:'Dec 21, 2027',year:2027,note:null},
-  {city:'Shenzhen',lat:22.543,lng:114.058,date:'Dec 23, 2027',year:2027,note:null},
-  {city:'Jiangmen',lat:22.579,lng:113.082,date:'Dec 27, 2027',year:2027,note:'Final show of 2027'}
+  {city:'Shenzhen',lat:22.543,lng:114.058,date:'Dec 23, 2027',year:2027,note:'Final show of 2027'},
+  {city:'Almaty',lat:43.239,lng:76.890,date:'Dec 28, 2028',year:2028,note:'First show of 2028'}
 ];
-const RYC={2024:{hex:'#a06e3b',r:160,g:110,b:59},2025:{hex:'#5fa569',r:95,g:165,b:105},2026:{hex:'#cdb175',r:205,g:177,b:117},2027:{hex:'#7eb5ff',r:126,g:181,b:255}};
+const RYC={2024:{hex:'#a06e3b',r:160,g:110,b:59},2025:{hex:'#5fa569',r:95,g:165,b:105},2026:{hex:'#cdb175',r:205,g:177,b:117},2027:{hex:'#7eb5ff',r:126,g:181,b:255},2028:{hex:'#ff9d7e',r:255,g:157,b:126}};
 const rcv=document.getElementById('route-canvas');
 const rctx=rcv.getContext('2d');
 let rcw,rch,rdpr,rmapCanvas,rmapCtx,rmapImg;
@@ -2223,8 +2224,8 @@ var rPlayBtn=document.getElementById('r-play-btn');
 function rUpdatePlayBtn(){var on=rPlaying;rPlayBtn.textContent=on?'⏸':'▶';rPlayBtn.style.color=on?'#cdb175':'rgba(255,255,255,.75)';rPlayBtn.style.border='1px solid '+(on?'rgba(205,177,117,.5)':'rgba(255,255,255,.2)');rPlayBtn.style.background=on?'rgba(205,177,117,.1)':'transparent';}
 rPlayBtn.addEventListener('click',function(){if(rPlaying){rPlaying=false;rUpdatePlayBtn();}else if(RA.phase==='idle'||RA.phase==='done'){document.getElementById('route-endcard').style.display='none';rResetAnim();rStartPlay();}else{rPlaying=true;rUpdatePlayBtn();}});
 var rYrRow=document.getElementById('r-yr-row');
-['ALL','2024','2025','2026','2027'].forEach(function(y){var b=document.createElement('button');b.className='rbtn ryr-btn';b.textContent=y;b.addEventListener('click',function(){rFilter=y;rPlaying=false;rHideCard();document.getElementById('route-endcard').style.display='none';rResetAnim();rUpdatePlayBtn();rRefreshYr();});rYrRow.appendChild(b);});
-function rRefreshYr(){rYrRow.querySelectorAll('.ryr-btn').forEach(function(b,i){var y=['ALL','2024','2025','2026'][i],on=rFilter===y;b.style.background=on?'rgba(205,177,117,.15)':'transparent';b.style.border='1px solid '+(on?'rgba(205,177,117,.4)':'rgba(255,255,255,.08)');b.style.color=on?'#cdb175':'rgba(255,255,255,.3)';});}
+['ALL','2024','2025','2026','2027','2028'].forEach(function(y){var b=document.createElement('button');b.className='rbtn ryr-btn';b.textContent=y;b.addEventListener('click',function(){rFilter=y;rPlaying=false;rHideCard();document.getElementById('route-endcard').style.display='none';rResetAnim();rUpdatePlayBtn();rRefreshYr();});rYrRow.appendChild(b);});
+function rRefreshYr(){rYrRow.querySelectorAll('.ryr-btn').forEach(function(b,i){var y=['ALL','2024','2025','2026','2027','2028'][i],on=rFilter===y;b.style.background=on?'rgba(205,177,117,.15)':'transparent';b.style.border='1px solid '+(on?'rgba(205,177,117,.4)':'rgba(255,255,255,.08)');b.style.color=on?'#cdb175':'rgba(255,255,255,.3)';});}
 rRefreshYr();
 var rSpRow=document.getElementById('r-sp-row');
 [.5,1,2,4].forEach(function(s){var b=document.createElement('button');b.className='rbtn rsp-btn';b.textContent=s===.5?'½×':s+'×';b.addEventListener('click',function(){rSpeed=s;rRefreshSp();});rSpRow.appendChild(b);});
@@ -2277,6 +2278,7 @@ window.initRoute=function(){if(!rcv.offsetWidth)return;rSetup();requestAnimation
     <button class="story-tab" id="stab-2025" onclick="setStoryYear('2025')">2025 Tour</button>
     <button class="story-tab" id="stab-2024" onclick="setStoryYear('2024')">2024 Tour</button>
     <button class="story-tab" id="stab-2027" onclick="setStoryYear('2027')">2027 Tour</button>
+    <button class="story-tab" id="stab-2028" onclick="setStoryYear('2028')">2028 Tour</button>
   </div>
   <div style="padding:10px var(--pad) 0;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.12em;color:rgba(255,255,255,.3);">← Drag to explore all shows →</div>
   <div class="story-scroll" id="storyScroll">
@@ -2360,13 +2362,15 @@ window.initRoute=function(){if(!rcv.offsetWidth)return;rSetup();requestAnimation
       {date:'Dec 19 🏛️',city:'Hong Kong',flag:'🇭🇰',venue:'AsiaWorld-Expo',perf:'evren',done:false,img:'https://www.asiaworld-expo.com/AsiaWorldExpoLocal/media/AWE/assets/images/whats-on/Combining%20Heart%20and%20Science/RAD00920-(1)_modified.jpg?ext=.jpg'},
       {date:'Dec 21',city:'Guangzhou',flag:'🇨🇳',venue:'Tianhe Stadium',perf:'evren',done:false,img:'https://upload.wikimedia.org/wikipedia/commons/6/6c/Aerial_View%2C_Tianhe_Stadium_20250823-B.jpg'},
       {date:'Dec 23',city:'Shenzhen',flag:'🇨🇳',venue:'Shenzhen Stadium',perf:'evren',done:false,img:'https://upload.wikimedia.org/wikipedia/commons/8/8e/Shenzhen_Sports_Center_Stadium_from_Inside.jpg'},
-      {date:'Dec 27 🌏',city:'Jiangmen',flag:'🇨🇳',venue:'Jiangmen Sports Center',perf:'evren',done:false,img:'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Jiangyin_Sports_Centre_2024-07-17.jpg/1280px-Jiangyin_Sports_Centre_2024-07-17.jpg'}
+    ],
+    '2028': [
+      {date:'Dec 28',city:'Almaty',flag:'🇰🇿',venue:'Almaty Central Stadium',perf:'evren',done:false,img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkA6g6hUCXIYEsFU0FHFl8KSGPMtr3AcH0qQgi0jiWVXCgPEW_wr_j1Os-&s=10'}
     ]
   };
   var _storyYear = '2026';
   function setStoryYear(y){
     _storyYear=y;
-    ['2024','2025','2026'].forEach(function(yr){
+    ['2024','2025','2026','2027','2028'].forEach(function(yr){
       var tab=document.getElementById('stab-'+yr);
       if(tab){tab.classList.toggle('active',yr===y);}
     });
@@ -2504,14 +2508,14 @@ window.initRoute=function(){if(!rcv.offsetWidth)return;rSetup();requestAnimation
   <div class="nums-grid">
     <div class="num-card reveal" onclick="this.classList.toggle('flipped')">
       <div class="num-card-inner">
-        <div class="num-card-front"><span class="num-emoji">🎤</span><span class="num-val" data-target="69" data-suffix="">0</span><span class="num-label">Total Shows</span><span class="num-sub">2024, 2025, 2026 &amp; 2027</span></div>
+        <div class="num-card-front"><span class="num-emoji">🎤</span><span class="num-val" data-target="69" data-suffix="">0</span><span class="num-label">Total Shows</span><span class="num-sub">2024 – 2028</span></div>
         <div class="num-card-back" style="font-family:'Space Mono',monospace;font-size:.65rem;color:var(--accent);line-height:1.8;text-align:center;letter-spacing:.04em;">2024: 12 shows<br>2025: 18 shows<br>2026: 20+ shows<br><span style="color:rgba(255,255,255,.4);font-size:.55rem;">and counting ✓</span></div>
       </div>
     </div>
     <div class="num-card reveal d1" onclick="this.classList.toggle('flipped')">
       <div class="num-card-inner">
-        <div class="num-card-front"><span class="num-emoji">🌍</span><span class="num-val" data-target="26" data-suffix="">0</span><span class="num-label">Countries</span><span class="num-sub">From Thailand to USA</span></div>
-        <div class="num-card-back" style="font-family:'Space Mono',monospace;font-size:.52rem;color:var(--accent);line-height:1.7;text-align:center;">🇬🇧 🇺🇸 🇪🇸 🇮🇹 🇹🇷 🇨🇭<br>🇬🇷 🇧🇬 🇹🇭 🇳🇱 🇲🇹 🇱🇮<br>🇱🇺 🇪🇬 🇸🇪 🇩🇪 🇸🇲 🇮🇸 🇫🇷 🇲🇾 🇸🇬 🇭🇰 🇨🇳 🇧🇪 🇵🇹 🇰🇷</div>
+        <div class="num-card-front"><span class="num-emoji">🌍</span><span class="num-val" data-target="27" data-suffix="">0</span><span class="num-label">Countries</span><span class="num-sub">From Thailand to USA</span></div>
+        <div class="num-card-back" style="font-family:'Space Mono',monospace;font-size:.52rem;color:var(--accent);line-height:1.7;text-align:center;">🇬🇧 🇺🇸 🇪🇸 🇮🇹 🇹🇷 🇨🇭<br>🇬🇷 🇧🇬 🇹🇭 🇳🇱 🇲🇹 🇱🇮<br>🇱🇺 🇪🇬 🇸🇪 🇩🇪 🇸🇲 🇮🇸 🇫🇷 🇲🇾 🇸🇬 🇭🇰 🇨🇳 🇧🇪 🇵🇹 🇰🇷 🇰🇿</div>
       </div>
     </div>
     <div class="num-card reveal d1" onclick="this.classList.toggle('flipped')">
@@ -3666,6 +3670,13 @@ window.addEventListener('DOMContentLoaded', function(){ calcCurrency(); });
 
   <!-- LATEST FIRST -->
   <div style="display:flex;flex-direction:column;gap:2px;">
+
+        <div class="news-item" style="padding:24px 0 24px 24px;">
+      <div class="news-tag tag-new">New Date</div>
+      <div class="news-date">December 2026</div>
+      <div class="news-title">New Date — Almaty, Kazakhstan 🔥</div>
+      <div class="news-body">Almaty Central Stadium, Kazakhstan. December 28, 2028. Evren Only performance. First confirmed date of 2028.</div>
+    </div>
 
         <div class="news-item" style="padding:24px 0 24px 24px;">
       <div class="news-tag tag-new">New Date</div>
